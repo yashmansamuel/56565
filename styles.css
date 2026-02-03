@@ -5,48 +5,95 @@
 }
 
 body {
-  background: #0d1117; /* Dark background */
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.chat-container {
+  width: min(1000px, 100%);
+  height: 88vh;
+  background: #ffffff;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
   overflow: hidden;
 }
 
-/* Loader Circle Styles */
-.loader {
-  width: 60px;
-  height: 60px;
-  border: 6px solid #1f6feb; /* Blue border */
-  border-top-color: transparent; /* Makes the spin effect */
-  border-radius: 50%;
-  animation: spin 1s linear infinite; /* Starts the animation */
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%); /* Centers it */
+.header {
+  padding: 18px 20px;
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+  background: #f9fafb;
 }
 
-@keyframes spin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-iframe {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+.message {
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 70%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.user {
+  background: #2563eb;
+  color: #fff;
+  align-self: flex-end;
+}
+
+.bot {
+  background: #f1f5f9;
+  color: #111;
+  align-self: flex-start;
+}
+
+.input-area {
+  display: flex;
+  border-top: 1px solid #eee;
+}
+
+input {
+  flex: 1;
+  padding: 14px;
   border: none;
-  opacity: 0; /* Initially fully transparent */
-  background: white;
-  transition: opacity 0.6s ease;
-  z-index: 10;
-  display: none; /* Initially hidden */
+  outline: none;
+  font-size: 15px;
 }
 
-iframe.visible {
-  display: block; /* Show it */
-  opacity: 1; /* Fade it in */
+button {
+  padding: 0 24px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 720px) {
+  .chat-container {
+    height: 90vh;
+  }
+
+  .message {
+    max-width: 90%;
+  }
 }
