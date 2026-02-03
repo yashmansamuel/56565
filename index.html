@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auto Load Local Page</title>
-  <link rel="stylesheet" href="styles.css"> </head>
+  <title>Neo Quantum AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-
-  <div class="loader" id="loader"></div>
-  
-  <iframe id="myFrame"></iframe>
-
-  <script src="script.js"></script> </body>
+  <div class="chat-container">
+    <div class="header">Neo Quantum AI — Multi-Brain System</div>
+    <div class="chat-box" id="chatBox" aria-live="polite"></div>
+    <form class="input-area" id="chatForm">
+      <input type="text" id="userInput" placeholder="Ask anything..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
 </html>
